@@ -323,7 +323,7 @@ window.LOFT = window.LOFT || {};
       <div class="reveal"><img src="${img(i)}" style="aspect-ratio:416/380;object-fit:cover;width:100%;background:#fff" alt=""><div style="display:flex;gap:10px;align-items:baseline;margin:14px 0 6px"><span class="step__n">${n}</span><h3 class="display h-m" style="font-size:40px">${t}</h3></div><p class="muted" style="margin:0">${d}</p></div>`).join("")}</div></section>
     <section class="sec sec--inv"><div class="wrap grid g4">${[["150 L", "Capacity"], ["34″", "Work surface"], ["3", "Colors"], ["US", "Designed and supported"]].map(([a, b]) => `<div><div class="display h-xl">${a}</div><div class="label" style="margin-top:8px">${b}</div></div>`).join("")}</div></section>
     <section class="wrap sec"><div class="sec-head" style="margin:0;align-items:center"><h2 class="display h-l">Ready to elevate your pursuit?</h2>
-      <div style="display:flex;gap:12px"><a class="btn btn--red" href="${h("product")}">Shop Station 150</a><button class="btn btn--line" data-act="toast" data-msg="Contact page is not part of this prototype yet.">Contact us</button></div></div></section>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;flex-shrink:0"><a class="btn btn--red" href="${h("product")}">Shop Station 150</a><button class="btn btn--line" data-act="toast" data-msg="Contact page is not part of this prototype yet.">Contact us</button></div></div></section>
     ${band()}`;
 
   /* ---------------- REVIEWS ---------------- */

@@ -25,7 +25,7 @@ input,select,textarea{font:inherit;color:inherit}
 .small{font-size:14px}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;font-family:var(--font-label);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid transparent;transition:transform .12s,opacity .15s,background .15s}
+.btn{white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;font-family:var(--font-label);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid transparent;transition:transform .12s,opacity .15s,background .15s}
 .btn:hover{opacity:.9}.btn:active{transform:translateY(1px)}
 .btn--red{background:var(--ac);color:var(--on-ac,#fff)}
 .btn--dark{background:var(--btn-dark);color:var(--btn-dark-text)}
