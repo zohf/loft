@@ -100,11 +100,10 @@ input,select,textarea{font:inherit;color:inherit}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px}
 .card{display:flex;flex-direction:column;gap:12px;cursor:pointer}
-.card__img{position:relative;aspect-ratio:310/380;background:var(--alt);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card__img{position:relative;aspect-ratio:310/380;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .card__img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .card:hover .card__img img{transform:scale(1.04)}
 .card__img--contain img{object-fit:contain;padding:0}
-[data-theme="c"] .card__img{background:#fff}
 .card__row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .card__name{font-family:var(--font-display);font-weight:var(--display-weight);text-transform:var(--display-case);font-size:24px;line-height:1.05}
 .card__price{font-weight:600}
