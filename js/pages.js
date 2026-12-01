@@ -39,7 +39,7 @@ window.LOFT = window.LOFT || {};
       <button class="link" data-act="custom" style="color:#fff;white-space:nowrap">Customize your bag →</button>
     </div></section>`;
 
-  /* ---------------- HOME ---------------- */
+  /* ---------------- HOME (one layout per direction) ---------------- */
   const ucData = {
     fun: [["Mountain biking", "mountain-bike"], ["Paintball", "paintball"], ["Skydiving", "skydiving"]],
     work: [["Photographers", "camera"], ["Field crews", "van"], ["Drone pilots", "airfield"]],
@@ -47,7 +47,7 @@ window.LOFT = window.LOFT || {};
   L.ucGrid = (tab) => ucData[tab].map(([t, i]) => `
     <div class="uc"><img src="${img(i)}" alt="${t}" loading="lazy"><span class="display h-s">${t}</span></div>`).join("");
 
-  L.home = () => `
+  const hero = () => `
     <section class="hero" id="hero">
       <div class="hero__bg" style="background-image:url(${img("bags-rolling")})"></div>
       <div class="wrap hero__in">
@@ -59,67 +59,153 @@ window.LOFT = window.LOFT || {};
           <a class="btn btn--line" href="#story" data-scroll="story">See how it works</a>
         </div>
       </div>
-    </section>
+    </section>`;
 
+  const specs = () => `
     <div class="wrap"><div class="specs reveal">
       <div><b>150 L</b><span class="label muted">Capacity</span></div>
       <div><b>34″</b><span class="label muted">Work surface</span></div>
       <div><b>Oversized</b><span class="label muted">Wheels</span></div>
       <div><b>Weatherproof</b><span class="label muted">Build</span></div>
-    </div></div>
+    </div></div>`;
 
+  const valueProp = () => `
     <section class="sec wrap"><div class="vp">
       <div class="reveal"><div class="label label--red" style="margin-bottom:16px">Why LOFT</div>
         <h2 class="display h-l">Built for movement. Designed for deployment.</h2></div>
       <div class="reveal"><p class="lead muted">Engineered with a Department of Defense background and tested in the field. One bag that carries everything, then becomes the place you work from.</p>
         <p style="margin-top:24px"><a class="link" href="${h("about")}">Our story →</a></p></div>
-    </div></section>
+    </div></section>`;
 
+  const storySteps = [["Carry", "Rolls on oversized wheels over gravel and curbs. A 150-liter duffle that goes where you go."],
+    ["Open", "Unzip the full lid to a deep interior with room for cases, cords and lenses."],
+    ["Stand", "The legs lock and the bag lifts to table height in seconds."],
+    ["Work", "A 34-inch surface wherever you set up: tailgate, trailhead or production set."]];
+  const story = (fig) => `
     <section class="sec sec--alt story" id="story"><div class="wrap">
       <div class="story__grid">
         <div class="story__stage" id="stage">
           ${["station-1", "station-2", "station-3", "van"].map((n, i) => `<img src="${img(n)}" class="${i ? "" : "is-on"}" data-i="${i}" alt="">`).join("")}
         </div>
         <div class="story__steps">
-          ${[["01", "Carry", "Rolls on oversized wheels over gravel and curbs. A 150-liter duffle that goes where you go."],
-             ["02", "Open", "Unzip the full lid to a deep interior with room for cases, cords and lenses."],
-             ["03", "Stand", "The legs lock and the bag lifts to table height in seconds."],
-             ["04", "Work", "A 34-inch surface wherever you set up: tailgate, trailhead or production set."]].map(([n, t, d], i) => `
-            <div class="step ${i ? "" : "is-on"}" data-i="${i}"><span class="step__n">${n}</span><h2 class="display h-l">${t}</h2><p class="lead muted" style="max-width:420px">${d}</p></div>`).join("")}
+          ${storySteps.map(([t, d], i) => `
+            <div class="step ${i ? "" : "is-on"}" data-i="${i}"><span class="step__n">${fig ? "Fig. " : ""}0${i + 1}</span><h2 class="display h-l">${t}</h2><p class="lead muted" style="max-width:420px">${d}</p></div>`).join("")}
         </div>
       </div>
-    </div></section>
+    </div></section>`;
 
+  const shopSec = (n = 4) => `
     <section class="sec wrap">
       <div class="sec-head"><h2 class="display h-m">Shop the system</h2><a class="link" href="${h("shop")}">View all →</a></div>
-      <div class="grid g4 keep2">${L.products.slice(0, 4).map(card).join("")}</div>
-    </section>
+      <div class="grid ${n === 3 ? "g3" : "g4 keep2"}">${L.products.slice(0, n).map(card).join("")}</div>
+    </section>`;
 
+  const useCases = () => `
     <section class="sec sec--alt" id="use-cases"><div class="wrap">
       <div class="sec-head"><h2 class="display h-m">Use it your way</h2>
         <div class="tabs" style="margin:0"><button class="chip is-on" data-act="uc" data-tab="fun">Fun</button><button class="chip" data-act="uc" data-tab="work">Work</button></div></div>
       <div class="grid g3" id="ucgrid">${L.ucGrid("fun")}</div>
-    </div></section>
+    </div></section>`;
 
+  const onSet = () => `
     <section class="split">
       <div class="split__img" style="background-image:url(${img("van")})"></div>
       <div class="split__txt sec--inv"><div class="label" style="opacity:.7">On set</div>
         <h2 class="display h-l">From the trailhead to the production set</h2>
         <p class="lead" style="opacity:.8;max-width:460px">The same bag that rolls through a parking lot becomes the bench you build the shot on.</p>
         <a class="link" href="${h("reviews")}" style="align-self:flex-start">See it in use →</a></div>
-    </section>
+    </section>`;
 
+  const mil = () => `
     <section class="sec wrap" id="mil-tac"><div class="vp">
       <div><div class="label label--red" style="margin-bottom:16px">Military / Tactical</div><h2 class="display h-l">Built to a military standard</h2></div>
       <div><p class="lead muted">Quote requests, specs and fleet orders for government and tactical teams.</p>
         <p style="margin-top:24px"><button class="btn btn--dark" data-act="toast" data-msg="The Mil / Tac page is not part of this prototype yet.">Request a quote</button></p></div>
-    </div></section>
+    </div></section>`;
 
+  const social = () => `
     <section class="sec sec--alt"><div class="wrap">
       <div class="sec-head"><h2 class="display h-m">Follow along</h2><a class="link" data-act="toast" data-msg="Live Instagram feed connects in the build.">Instagram →</a></div>
       <div class="insta">${["mountain-bike", "camera", "paintball", "skydiving", "airfield", "van"].map((n) => `<img src="${img(n)}" alt="" loading="lazy">`).join("")}</div>
-    </div></section>
-    ${band()}`;
+    </div></section>`;
+
+  const compare = () => `
+    <section class="sec sec--inv"><div class="wrap">
+      <div class="label" style="margin-bottom:16px">Compare</div><h2 class="display h-l" style="margin-bottom:32px">Station 150 vs. Scout</h2>
+      <table class="table"><thead><tr><th></th><th>Station 150</th><th>Scout</th></tr></thead><tbody>
+        ${[["Capacity", "150 L", "150 L"], ["Work surface", "34 in", "34 in"], ["Oversized wheels", "Yes", "Yes"], ["Weatherproofing", "Yes", "No"], ["Accessories", "Full accessory system", "Bag only"], ["Price", "$650", "Lower, TBD"]].map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+      </tbody></table></div></section>`;
+
+  /* A: Field Editorial. Calm, photo-led, story scroll. */
+  const homeA = () => hero() + specs() + valueProp() + story(false) + shopSec(4) + useCases() + onSet() + mil() + social() + band();
+
+  /* B: Technical Spec. Figures, mode cards, spec tables, comparison. */
+  const rows = (list) => list.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join("");
+  const modes = () => `
+    <section class="sec wrap">
+      <div class="sec-head"><div><div class="label label--red" style="margin-bottom:12px">Operating modes</div><h2 class="display h-l">Three modes. One bag.</h2></div>
+        <p class="muted" style="max-width:360px;margin:0">Every dimension on one page. The Station 150 changes shape without changing parts.</p></div>
+      <div class="grid g3 cells">${[
+        ["Mode 01", "Transport", "station-2", [["Capacity", "150 L"], ["Wheels", "Oversized"], ["Build", "Weatherproof"]]],
+        ["Mode 02", "Open", "station-3", [["Lid", "Full access"], ["Interior", "Pouches + foam"], ["Panels", "MOLLE"]]],
+        ["Mode 03", "Stand", "station-1", [["Surface", "34 in"], ["Legs", "Locking"], ["Setup", "Seconds"]]],
+      ].map(([m, t, i, r]) => `<article class="cell reveal"><div class="label muted">${m}</div><h3 class="display h-m" style="font-size:44px;margin:8px 0 16px">${t}</h3><img src="${img(i)}" alt="" loading="lazy"><div class="kvs">${rows(r)}</div></article>`).join("")}</div>
+    </section>`;
+  const materials = () => `
+    <section class="sec sec--alt"><div class="wrap">
+      <div class="sec-head"><div><div class="label label--red" style="margin-bottom:12px">Materials &amp; hardware</div><h2 class="display h-l">Specified, not decorated.</h2></div></div>
+      <div class="grid g3 cells">${[
+        ["Fabric", "bags-rolling", [["Finish", "Weatherproof"], ["Use", "Rain, dust, mud"]]],
+        ["Wheels", "station-2", [["Size", "Oversized"], ["Terrain", "Gravel, curbs"]]],
+        ["Hardware", "station-3", [["Parts", "Precision machined"], ["Fit", "Locks into place"]]],
+      ].map(([t, i, r]) => `<article class="cell reveal"><img src="${img(i)}" alt="" loading="lazy" style="aspect-ratio:4/3;object-fit:cover"><h3 class="display h-m" style="font-size:36px;margin:16px 0 8px">${t}</h3><div class="kvs">${rows(r)}</div></article>`).join("")}</div>
+    </div></section>`;
+  const homeB = () => hero() + specs() + modes() + story(true) + materials() + compare() + shopSec(4) + useCases() + band();
+
+  /* C: Expedition Bold. Full-bleed chapters with giant numbers. */
+  const marquee = () => {
+    const w = ["Paintball", "Mountain biking", "Skydiving", "Photography", "Drone pilots", "Field crews", "Overlanding"];
+    const t = w.map((x) => `<span>${x}</span>`).join("");
+    return `<div class="marquee" aria-hidden="true"><div class="marquee__track">${t}${t}</div></div>`;
+  };
+  const chapters = () => [
+    ["01", "Carry", "Rolls on oversized wheels over gravel and curbs. A 150-liter duffle that goes where you go.", "bags-rolling", "l", "50% 55%"],
+    ["02", "Deploy", "Legs lock, the lid opens, and a 34-inch surface appears wherever you stop.", "airfield", "r", "50% 28%"],
+    ["03", "Work", "Cases, cords and cameras stay organized and within reach, so the job comes first.", "camera", "l", "50% 45%"],
+  ].map(([n, t, d, i, side, pos]) => `
+    <section class="chapter chapter--${side}" style="background-image:url(${img(i)});background-position:${pos}">
+      <div class="wrap chapter__in">
+        <div class="chapter__txt reveal"><div class="label">Chapter ${n}</div><h2 class="display h-xl">${t}</h2><p class="lead">${d}</p>
+          <a class="link" href="${h("product")}" style="align-self:flex-start;color:#fff">Shop Station 150 →</a></div>
+        <div class="chapter__n display" aria-hidden="true">${n}</div>
+      </div>
+    </section>`).join("");
+  const bigNums = () => `
+    <section class="sec sec--inv"><div class="wrap grid g4 keep2">${[["150 L", "Capacity"], ["34″", "Work surface"], ["3", "Colors"], ["1", "Bag, many jobs"]].map(([a, b]) => `<div class="reveal"><div class="display h-xxl">${a}</div><div class="label" style="margin-top:8px">${b}</div></div>`).join("")}</div></section>`;
+  const buyBox = () => {
+    const f = L.product("station-150");
+    return `
+    <section class="feature">
+      <div class="feature__img"><img src="${f.img}" alt="Station 150"></div>
+      <div class="feature__txt">
+        <span class="label muted">Featured · Best seller</span>
+        <h2 class="display h-xl">Station 150</h2>
+        <p class="lead muted">A 150-liter rolling duffle that becomes a 34-inch field workstation in seconds.</p>
+        <div class="sw">${f.colors.map(([n, c]) => `<button data-act="color" data-c="${n}" style="background:${c}" class="${L.store.get().color === n ? "is-on" : ""}" aria-label="${n}"></button>`).join("")}<span class="muted small" id="colorname">${L.store.get().color}</span></div>
+        <div class="price"><b>${money(650)}</b><span class="muted small">or 4 payments of $162.50 with Klarna</span></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn--red" data-act="add" data-id="station-150" data-color="1">Add to bag</button><a class="btn btn--line" href="${h("product")}">Product details →</a></div>
+      </div>
+    </section>`;
+  };
+  const accSec = () => `
+    <section class="sec wrap">
+      <div class="sec-head"><h2 class="display h-m">Accessories</h2><a class="link" href="${h("accessories")}">View all →</a></div>
+      <div class="grid g3">${L.products.filter((p) => p.cat === "accessories" && !p.soon).map(card).join("")}</div>
+    </section>`;
+  const homeC = () => hero() + marquee() + chapters() + bigNums() + buyBox() + accSec() + mil() + social() + band();
+
+  const homes = { a: homeA, b: homeB, c: homeC };
+  L.home = () => (homes[document.documentElement.dataset.theme] || homeA)();
 
   /* ---------------- SHOP ---------------- */
   L.shop = (filter = "all") => {

@@ -17,30 +17,40 @@
     try { localStorage.setItem(themeKey, t); } catch (e) {}
     if (push) { const u = new URL(location.href); u.searchParams.set("theme", t); history.replaceState(null, "", u); }
     $$(".sw-theme button").forEach((b) => b.classList.toggle("is-on", b.dataset.t === t));
+    if (booted && parse().route === "home") render(false);
     const m = $('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(root).getPropertyValue("--bg").trim();
   }
 
   /* ---------- shell ---------- */
   const logo = (cls = "") => `<img class="logo logo--color ${cls}" src="assets/logo-color.svg" alt="LOFT"><img class="logo logo--rev ${cls}" src="assets/logo-reversed.svg" alt="" aria-hidden="true">`;
+  const ICON_BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.1 12H6.6L5.5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
+  const ICON_MENU = '<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h22M4 15h22M4 22h22"/></svg>';
+  const ICON_CLOSE = '<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l18 18M24 6L6 24"/></svg>';
+  const bagN = () => (L.store.count() || "");
   function nav(route) {
     const on = (r) => (route === r ? "is-on" : "");
-    return `
-    <div class="ann">Elevate your pursuit™ · Free shipping on the Station 150 · Klarna, Apple Pay, Google Pay accepted</div>
-    <header class="nav" id="nav"><div class="wrap nav__in">
-      <a href="#/" aria-label="LOFT Gear home">${logo()}</a>
-      <nav class="nav__links" id="navlinks">
+    const links = `
         <a href="#/product" class="${on("product")}">Station 150</a>
         <a href="#/accessories" class="${on("accessories")}">Accessories</a>
         <a href="#/" data-scroll="use-cases">Use cases</a>
         <a href="#/" data-scroll="mil-tac">Mil / Tac</a>
         <a href="#/reviews" class="${route.startsWith("reviews") ? "is-on" : ""}">Reviews</a>
-        <a href="#/about" class="${on("about")}">About</a>
-      </nav>
+        <a href="#/about" class="${on("about")}">About</a>`;
+    return `
+    <div class="ann">Elevate your pursuit™ · Free shipping on the Station 150 · Klarna, Apple Pay, Google Pay accepted</div>
+    <header class="nav" id="nav"><div class="wrap nav__in">
+      <a href="#/" aria-label="LOFT Gear home">${logo()}</a>
+      <nav class="nav__links" id="navlinks">${links}</nav>
       <div class="nav__util">
+        <button class="u-text" data-act="search">Search</button>
+        <a class="u-text ${on("account")}" href="#/account">Account</a>
+        <a href="#/cart" class="bagbtn" id="bag" aria-label="Bag">${ICON_BAG}<span class="bagn">${bagN()}</span></a>
+        <button class="nav__menu" data-act="menu" aria-label="Menu" aria-expanded="false">${ICON_MENU}</button>
+      </div>
+      <div class="menu" id="menu">${links}
         <button data-act="search">Search</button>
-        <a href="#/account" class="${on("account")}">Account</a>
-        <a href="#/cart" class="${on("cart")}" id="bag">Bag (${L.store.count()})</a>
-        <button class="nav__menu" data-act="menu" aria-label="Menu">☰</button>
+        <a href="#/account">Account</a>
+        <a href="#/cart">Bag${L.store.count() ? " (" + L.store.count() + ")" : ""}</a>
       </div>
     </div></header>`;
   }
@@ -64,7 +74,8 @@
     return { route: a || "home", arg: b };
   }
   const titles = { home: "Home", shop: "Shop", product: "Station 150", accessories: "Accessories", about: "About", reviews: "Reviews", cart: "Cart", checkout: "Checkout", account: "My account" };
-  function render() {
+  let booted = false;
+  function render(anim = true) {
     const { route, arg } = parse();
     let body = "";
     if (route === "home") body = L.home();
@@ -80,19 +91,33 @@
     const key = route === "reviews" && arg ? "reviews/post" : route;
     app.innerHTML = (route === "checkout" ? checkoutHead() : nav(key)) + `<main class="fade">${body}</main>` + footer();
     document.title = `${titles[route] || "LOFT Gear"} · LOFT Gear prototype`;
-    wire();
+    wire(anim);
     if (ui.pending) { const id = ui.pending; ui.pending = null; setTimeout(() => scrollToId(id), 50); }
-    else window.scrollTo(0, 0);
+    else if (anim) window.scrollTo(0, 0);
   }
   function scrollToId(id) { const el = document.getElementById(id); if (el) { const y = el.getBoundingClientRect().top + scrollY - 90; window.scrollTo({ top: y, behavior: "smooth" }); } }
   const go = (r) => { location.hash = "#/" + r; };
 
   /* ---------- scroll behaviors ---------- */
   let io, so;
-  function wire() {
+  const stagger = ".grid,.insta,.specs,.vp,.pdp,.cartgrid,.feature,.split,.callout,.chapter__in";
+  function mark(el, i = 0) { if (!el.classList.contains("reveal")) { el.classList.add("reveal"); el.style.setProperty("--d", Math.min(i, 6) * 80 + "ms"); } }
+  function units(el) { const out = []; for (const c of el.children) { if (c.classList.contains("wrap")) out.push(...units(c)); else out.push(c); } return out; }
+  function autoReveal() {
+    $$("main > *").forEach((top) => {
+      if (top.matches(".hero,.story,.marquee,.chapter")) return;
+      if (top.tagName === "IMG") { mark(top); return; }
+      units(top).forEach((u) => {
+        if (u.matches(stagger)) [...u.children].forEach((c, i) => mark(c, i));
+        else mark(u);
+      });
+    });
+  }
+  function wire(anim = true) {
     if (io) io.disconnect(); if (so) so.disconnect();
-    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.12 });
-    $$(".reveal").forEach((el) => io.observe(el));
+    if (anim) autoReveal();
+    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    $$(".reveal").forEach((el) => (anim ? io.observe(el) : el.classList.add("is-in")));
     const hero = $("#hero"); if (hero) requestAnimationFrame(() => hero.classList.add("is-in"));
     const steps = $$(".step");
     if (steps.length) {
@@ -123,7 +148,7 @@
     m.addEventListener("click", (e) => { if (e.target === m || e.target.closest("[data-close]")) m.remove(); });
     document.body.appendChild(m); return m;
   }
-  const updateBag = () => { const b = $("#bag"); if (b) b.textContent = `Bag (${L.store.count()})`; };
+  const updateBag = () => { const n = $("#bag .bagn"); if (n) n.textContent = L.store.count() || ""; };
   const refreshSum = () => { const s = $("#sum"); if (!s) return; const r = parse().route; s.innerHTML = r === "checkout" ? L.checkoutSummary() : L.cartSummary(); const pb = $("#placebtn"); if (pb) pb.textContent = `Place order · ${L.money(L.store.total())}`; };
 
   /* ---------- events ---------- */
@@ -131,7 +156,7 @@
     const sc = e.target.closest("[data-scroll]");
     if (sc) {
       e.preventDefault(); const id = sc.dataset.scroll;
-      $("#navlinks")?.classList.remove("is-open");
+      $("#menu")?.classList.remove("is-open");
       if (sc.getAttribute("href") === "#/" && parse().route !== "home") { ui.pending = id; go(""); } else scrollToId(id);
       return;
     }
@@ -153,17 +178,17 @@
       }
       case "notify": toast("Thanks. We will let you know when it is available."); break;
       case "uc": $$('[data-act="uc"]').forEach((b) => b.classList.toggle("is-on", b === el)); $("#ucgrid").innerHTML = L.ucGrid(d.tab); break;
-      case "filter": ui.shop = d.f; render(); break;
-      case "rfilter": ui.rev = d.f; render(); break;
+      case "filter": ui.shop = d.f; render(false); break;
+      case "rfilter": ui.rev = d.f; render(false); break;
       case "gifts": ui.shop = "gifts"; go("shop"); if (parse().route === "shop") render(); break;
       case "color": L.store.setColor(d.c); $$(".sw button").forEach((b) => b.classList.toggle("is-on", b.dataset.c === d.c)); $$("#colorname").forEach((n) => (n.textContent = d.c)); break;
       case "gal": ui.gal = +d.i; $("#galmain").src = $("img", el).src; $$(".gal__thumbs button").forEach((b) => b.classList.toggle("is-on", b === el)); break;
       case "pqty": ui.qty = Math.max(1, (ui.qty || 1) + +d.d); $("#pq").textContent = ui.qty; break;
-      case "cqty": { const row = L.store.get().cart.find((i) => i.key === d.k); L.store.setQty(d.k, row.qty + +d.d); updateBag(); render(); break; }
-      case "remove": L.store.remove(d.k); updateBag(); render(); break;
+      case "cqty": { const row = L.store.get().cart.find((i) => i.key === d.k); L.store.setQty(d.k, row.qty + +d.d); updateBag(); render(false); break; }
+      case "remove": L.store.remove(d.k); updateBag(); render(false); break;
       case "coupon": {
         const v = $("#coupon").value;
-        if (L.store.setCoupon(v)) { toast("Coupon applied."); parse().route === "cart" ? render() : refreshSum(); } else toast("That code is not valid. Try LOFT10.");
+        if (L.store.setCoupon(v)) { toast("Coupon applied."); parse().route === "cart" ? render(false) : refreshSum(); } else toast("That code is not valid. Try LOFT10.");
         break;
       }
       case "survey": {
@@ -180,11 +205,11 @@
         go("account"); toast(`Order ${o.n} placed. This is a prototype, no payment was taken.`); break;
       }
       case "atab":
-        if (d.t === "Log out") { ui.signedIn = false; sessionStorage.removeItem("loft-in"); ui.tab = "Dashboard"; render(); toast("Signed out."); }
-        else { ui.tab = d.t; render(); }
+        if (d.t === "Log out") { ui.signedIn = false; sessionStorage.removeItem("loft-in"); ui.tab = "Dashboard"; render(false); toast("Signed out."); }
+        else { ui.tab = d.t; render(false); }
         break;
       case "search": search(); break;
-      case "menu": $("#navlinks").classList.toggle("is-open"); break;
+      case "menu": { const m = $("#menu"); const open = m.classList.toggle("is-open"); el.innerHTML = open ? ICON_CLOSE : ICON_MENU; el.setAttribute("aria-expanded", open); break; }
       case "custom":
         modal(`<h3 class="display h-m">Custom orders</h3><p class="muted" style="margin:0">Team logos, names and custom runs. Tell us what you need.</p>
           <label class="field">Team or company<input></label><label class="field">Quantity<input type="number" value="10"></label><label class="field">Email<input></label>
@@ -218,4 +243,5 @@
   setTheme(getTheme(), false);
   if (!location.hash) history.replaceState(null, "", location.pathname + location.search + "#/");
   render();
+  booted = true;
 })(window.LOFT);
