@@ -1,0 +1,73 @@
+/* Theme tokens. These mirror the Figma "Theme" variable collection
+   (bg/page, bg/alt, bg/inverse, text/*, accent/*, border/default, font/*).
+   Switch themes by changing <html data-theme="a|b|c">. */
+
+:root,
+[data-theme="a"] {
+  --bg: #ffffff;
+  --alt: #f0eee1;
+  --inv: #0b0b0b;
+  --tp: #0b0b0b;
+  --ts: #6f6c65;
+  --ti: #ffffff;
+  --ac: #dd2d1b;
+  --ac2: #0b0b0b;
+  --bd: #d9d6ce;
+  --on-ac: #ffffff;
+  --btn-dark: #0b0b0b;
+  --btn-dark-text: #ffffff;
+  --font-display: "Saira Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Saira", system-ui, sans-serif;
+  --font-label: "Saira", system-ui, sans-serif;
+  --display-case: uppercase;
+  --display-weight: 600;
+  --display-track: -0.01em;
+  --display-lh: 0.93;
+  --label-track: 0.16em;
+  --logo-rev: 0;
+}
+
+[data-theme="b"] {
+  --bg: #f0eee1;
+  --alt: #ffffff;
+  --inv: #3c363a;
+  --tp: #3c363a;
+  --ts: #524d50;
+  --ti: #f0eee1;
+  --ac: #dd2d1b;
+  --ac2: #94a59f;
+  --bd: #a7bdb2;
+  --btn-dark: #3c363a;
+  --btn-dark-text: #f0eee1;
+  --font-display: "Barlow", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --font-label: "IBM Plex Mono", ui-monospace, monospace;
+  --display-case: uppercase;
+  --display-weight: 600;
+  --display-track: 0;
+  --display-lh: 0.98;
+  --label-track: 0.08em;
+}
+
+[data-theme="c"] {
+  --bg: #0b0b0b;
+  --alt: #3c363a;
+  --inv: #f0eee1;
+  --tp: #ffffff;
+  --ts: #94a59f;
+  --ti: #0b0b0b;
+  --ac: #dd2d1b;
+  --ac2: #524d50;
+  --bd: #524d50;
+  --btn-dark: #f0eee1;
+  --btn-dark-text: #0b0b0b;
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --font-label: "Barlow", system-ui, sans-serif;
+  --display-case: uppercase;
+  --display-weight: 700;
+  --display-track: 0;
+  --display-lh: 0.9;
+  --label-track: 0.16em;
+  --logo-rev: 1;
+}
