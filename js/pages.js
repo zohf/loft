@@ -176,7 +176,7 @@ window.LOFT = window.LOFT || {};
     <section class="chapter chapter--${side}" style="background-image:url(${img(i)});background-position:${pos}">
       <div class="wrap chapter__in">
         <div class="chapter__txt reveal"><div class="label">Chapter ${n}</div><h2 class="display h-xl">${t}</h2><p class="lead">${d}</p>
-          <a class="link" href="${h("product")}" style="align-self:flex-start;color:#fff">Shop Station 150 →</a></div>
+          <a class="link" href="${h("product")}" style="color:#fff">Shop Station 150 →</a></div>
         <div class="chapter__n display" aria-hidden="true">${n}</div>
       </div>
     </section>`).join("");
