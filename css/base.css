@@ -245,7 +245,7 @@ input,select,textarea{font:inherit;color:inherit}
   .g3,.g4,.g2,.vp,.story__grid,.split,.feature,.pdp,.cartgrid,.co,.acct,.foot__in{grid-template-columns:1fr}
   .g4.keep2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .story{--sh:min(calc(100svh - 90px),135vw)}
-  .story__grid{gap:0}
+  .story__grid{gap:0;overflow:clip}
   .story__stage{height:var(--sh);min-height:0;max-height:none;top:78px;z-index:0}
   .story__stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.82) 100%);pointer-events:none}
   .story__steps{position:relative;z-index:1;margin-top:calc(var(--sh) * -1);padding:0}
