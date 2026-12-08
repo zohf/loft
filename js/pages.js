@@ -50,6 +50,7 @@ window.LOFT = window.LOFT || {};
   const hero = () => `
     <section class="hero" id="hero">
       <div class="hero__bg" style="background-image:url(${img("bags-rolling")})"></div>
+      <video class="hero__vid" src="assets/video/hero.mp4" poster="${img("hero-poster")}" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
       <div class="wrap hero__in">
         <div class="label hero__eyebrow">Rolling duffle · Field workstation</div>
         <h1 class="display h-xxl">Station 150</h1>
