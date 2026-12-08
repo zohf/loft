@@ -90,7 +90,7 @@ window.LOFT = window.LOFT || {};
         </div>
         <div class="story__steps">
           ${storySteps.map(([t, d], i) => `
-            <div class="step ${i ? "" : "is-on"}" data-i="${i}"><span class="step__n">${fig ? "Fig. " : ""}0${i + 1}</span><h2 class="display h-l">${t}</h2><p class="lead muted" style="max-width:420px">${d}</p></div>`).join("")}
+            <div class="step ${i ? "" : "is-on"}" data-i="${i}"><div class="step__in"><span class="step__n">${fig ? "Fig. " : ""}0${i + 1}</span><h2 class="display h-l">${t}</h2><p class="lead muted" style="max-width:420px">${d}</p></div></div>`).join("")}
         </div>
       </div>
     </div></section>`;

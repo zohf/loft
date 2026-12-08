@@ -125,12 +125,12 @@
     if (steps.length) {
       so = new IntersectionObserver((es) => es.forEach((e) => {
         if (e.isIntersecting) {
-          const i = +e.target.dataset.i;
+          const i = +e.target.closest(".step").dataset.i;
           steps.forEach((s) => s.classList.toggle("is-on", +s.dataset.i === i));
           $$("#stage img").forEach((im) => im.classList.toggle("is-on", +im.dataset.i === i));
         }
       }), { rootMargin: "-45% 0px -45% 0px" });
-      steps.forEach((s) => so.observe(s));
+      steps.forEach((s) => so.observe(s.querySelector(".step__in") || s));
     }
     onScroll();
   }
