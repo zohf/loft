@@ -110,7 +110,7 @@ window.LOFT = window.LOFT || {};
 
   const onSet = () => `
     <section class="split">
-      <div class="split__img" style="background-image:url(${img("van")})"></div>
+      <div class="split__img" style="background-image:url(${img("onset-poster")})"><video class="split__vid" src="assets/video/onset.mp4" poster="${img("onset-poster")}" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
       <div class="split__txt sec--inv"><div class="label" style="opacity:.7">On set</div>
         <h2 class="display h-l">From the trailhead to the production set</h2>
         <p class="lead" style="opacity:.8;max-width:460px">The same bag that rolls through a parking lot becomes the bench you build the shot on.</p>

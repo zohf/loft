@@ -30,7 +30,9 @@
   function nav(route) {
     const on = (r) => (route === r ? "is-on" : "");
     const links = `
-        <a href="#/product" class="${on("product")}">Station 150</a>
+        <div class="dd"><a href="#/shop" class="${on("shop") || on("product")}">Products</a>
+          <div class="dd__panel"><a href="#/product">Station 150<small>Rolling duffle + workstation</small></a><a href="#/shop">Scout<small>Coming soon</small></a></div></div>
+        <a href="#/product" class="dd-b ${on("product")}">Station 150</a>
         <a href="#/accessories" class="${on("accessories")}">Accessories</a>
         <a href="#/" data-scroll="use-cases">Use cases</a>
         <a href="#/" data-scroll="mil-tac">Mil / Tac</a>
